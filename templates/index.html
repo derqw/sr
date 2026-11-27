@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eaf3ff">
+    <title>Погода рядом — Open-Meteo</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Погода рядом — главная">
+        <span class="brand-mark" aria-hidden="true">☀</span>
+        <span>погода<span class="brand-light">рядом</span></span>
+      </a>
+      <a class="api-link" href="/docs" target="_blank" rel="noreferrer">REST API <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">ВАША ПОГОДА — В ОДНОМ МЕСТЕ</p>
+          <h1>Планируйте день<br><span>с погодой на вашей стороне.</span></h1>
+          <p class="hero-description">Актуальные условия и прогноз на 7 дней. Ищите города, сохраняйте наблюдения и сравнивайте погоду.</p>
+          <form id="search-form" class="search-form">
+            <label class="sr-only" for="city-input">Название города</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="city-input" name="city" type="search" maxlength="120" placeholder="Например, Киев или Львов" autocomplete="off" required>
+            <button type="submit">Найти погоду <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="powered-by">Данные: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · бесплатно, без ключа API</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="cloud cloud-back"></div>
+          <div class="cloud cloud-front"></div>
+          <span class="spark spark-one">✦</span>
+          <span class="spark spark-two">✧</span>
+          <span class="art-caption">Погода<br>на сегодня</span>
+        </div>
+      </section>
+
+      <div id="status-message" class="status-message" role="status" aria-live="polite" hidden></div>
+      <section id="weather-section" class="section-block" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ПОГОДА СЕЙЧАС</p>
+            <h2 id="weather-title">—</h2>
+          </div>
+          <button id="save-weather" class="button-secondary" type="button">＋ Сохранить наблюдение</button>
+        </div>
+        <div id="current-weather" class="current-card"></div>
+        <div class="forecast-heading"><h3>Прогноз на 7 дней</h3><span>по местному времени</span></div>
+        <div id="forecast-list" class="forecast-grid"></div>
+      </section>
+
+      <section class="section-block saved-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ВАША КОЛЛЕКЦИЯ</p>
+            <h2>Сохранённые наблюдения</h2>
+          </div>
+          <span id="record-count" class="count-pill">0 записей</span>
+        </div>
+        <form id="filter-form" class="filter-form">
+          <label class="filter-search">
+            <span class="sr-only">Поиск по городу, стране или заметке</span>
+            <input id="filter-search" type="search" placeholder="Поиск по городу или заметке">
+          </label>
+          <label>Температура от <input id="min-temperature" type="number" step="0.1" placeholder="−10"></label>
+          <label>до <input id="max-temperature" type="number" step="0.1" placeholder="30"> °C</label>
+          <button class="button-secondary compact" type="submit">Применить фильтр</button>
+          <button id="clear-filters" class="text-button" type="button">Сбросить</button>
+        </form>
+        <div id="saved-list" class="saved-list"></div>
+        <div id="empty-saved" class="empty-state" hidden>
+          <span aria-hidden="true">☁</span>
+          <strong>Здесь пока пусто</strong>
+          <p>Найдите город и сохраните текущее наблюдение — оно появится в вашей коллекции.</p>
+        </div>
+        <div id="empty-filter" class="empty-state" hidden>
+          <strong>Ничего не найдено</strong>
+          <p>Измените поисковый запрос или диапазон температуры.</p>
+        </div>
+      </section>
+
+      <section class="section-block analysis-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ЛОКАЛЬНАЯ АНАЛИТИКА</p>
+            <h2>Температура ваших наблюдений</h2>
+          </div>
+          <span id="analysis-summary" class="analysis-summary">Добавьте первую запись</span>
+        </div>
+        <div id="temperature-chart" class="temperature-chart" role="img" aria-label="Сравнение температуры сохранённых наблюдений"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Погода рядом</span>
+      <span>Прогноз Open-Meteo · Хранение данных локально в SQLite</span>
+      <a href="/docs">Документация API</a>
+    </footer>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
